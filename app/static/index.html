@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmology calculator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="window">
+        <div class="title-bar">
+            <div class="title-bar-text">Cosmology Calculator - astropy.cosmology</div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize" type="button"></button>
+                <button aria-label="Maximize" type="button"></button>
+                <button aria-label="Close" type="button">X</button>
+            </div>
+        </div>
+        
+        <div class="window-body">
+            <div class="description-bar">
+                <p>Programa utilitário de cálculos astrofísicos para modelos LambdaCDM.</p>
+            </div>
+
+            <form id="cosmoForm">
+                <fieldset>
+                    <legend>Parâmetros Iniciais</legend>
+                    <div class="field-row">
+                        <label for="H0">H<sub>o</sub> (km/s/Mpc):</label>
+                        <input type="number" id="H0" step="0.1" value="67.4" required>
+                    </div>
+                
+                    <div class="field-row">
+                        <label for="Om0">&Omega;<sub>m</sub>:</label>
+                        <input type="number" id="Om0" step="0.001" value="0.315" required>
+                    </div>
+                
+                    <div class="field-row">
+                        <label for="Ode0">&Omega;<sub>&Lambda;</sub>:</label>
+                        <input type="number" id="Ode0" step="0.001" value="0.685" required>
+                    </div>
+                
+                    <div class="field-row">
+                        <label for="z">Redshift (z):</label>
+                        <input type="number" id="z" step="0.01" min="0" max="99" value="1.5" required>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <span id="loader" class="loader hidden">Calculando...</span>
+                    <button type="submit" id="calculateBtn">Calcular</button>
+                </div>
+            </form>
+
+            <div id="errorBox" class="error-box hidden"></div>
+
+            <fieldset id="resultsSection" class="results-section hidden">
+                <legend>Resultados Finais</legend>
+                <div class="result-row">
+                    <label>Idade do Universo:</label>
+                    <input type="text" id="resAge" readonly class="result-val" value="-"> <span class="unit">Gyr</span>
+                </div>
+                <div class="result-row">
+                    <label>Dist. de Luminosidade:</label>
+                    <input type="text" id="resDist" readonly class="result-val" value="-"> <span class="unit">Mpc</span>
+                </div>
+                <div class="result-row">
+                    <label>Volume Comóvel:</label>
+                    <input type="text" id="resVol" readonly class="result-val" value="-"> <span class="unit">Gpc&sup3;</span>
+                </div>
+            </fieldset>
+            
+            <div class="status-bar">
+                <p class="status-bar-field">Pronto</p>
+                <p class="status-bar-field">FastAPI Base</p>
+                <p class="status-bar-field">astropy v6.1.0</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
